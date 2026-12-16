@@ -39,10 +39,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.machine_learning_workspace_network_outbound_rule_service_tags : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.workspace_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.machine_learning_workspace_network_outbound_rule_service_tags : (
         contains(["AppConfiguration", "AppService", "AzureActiveDirectory", "AzureAdvancedThreatProtection", "AzureArcInfrastructure", "AzureAttestation", "AzureBackup", "AzureBotService", "AzureContainerRegistry", "AzureCosmosDB", "AzureDataLake", "AzureDevSpaces", "AzureInformationProtection", "AzureIoTHub", "AzureKeyVault", "AzureManagedGrafana", "AzureMonitor", "AzureOpenDatasets", "AzurePlatformDNS", "AzurePlatformIMDS", "AzurePlatformLKM", "AzureResourceManager", "AzureSignalR", "AzureSiteRecovery", "AzureSpringCloud", "AzureStack", "AzureUpdateDelivery", "DataFactoryManagement", "EventHub", "GuestAndHybridManagement", "M365ManagementActivityApi", "M365ManagementActivityApi", "MicrosoftAzureFluidRelay", "MicrosoftCloudAppSecurity", "MicrosoftContainerRegistry", "PowerPlatformInfra", "ServiceBus", "Sql", "Storage", "WindowsAdminCenter", "AppServiceManagement", "AutonomousDevelopmentPlatform", "AzureActiveDirectoryDomainServices", "AzureCloud", "AzureConnectors", "AzureContainerAppsService", "AzureDatabricks", "AzureDeviceUpdate", "AzureEventGrid", "AzureFrontDoor.Frontend", "AzureFrontDoor.Backend", "AzureFrontDoor.FirstParty", "AzureHealthcareAPIs", "AzureLoadBalancer", "AzureMachineLearning", "AzureSphere", "AzureWebPubSub", "BatchNodeManagement", "ChaosStudio", "CognitiveServicesFrontend", "CognitiveServicesManagement", "DataFactory", "Dynamics365ForMarketingEmail", "Dynamics365BusinessCentral", "EOPExternalPublishedIPs", "Internet", "LogicApps", "Marketplace", "MicrosoftDefenderForEndpoint", "PowerBI", "PowerQueryOnline", "ServiceFabric", "SqlManagement", "StorageSyncService", "WindowsVirtualDesktop", "VirtualNetwork"], v.service_tag)
       )
     ])
-    error_message = "must be one of: AppConfiguration, AppService, AzureActiveDirectory, AzureAdvancedThreatProtection, AzureArcInfrastructure, AzureAttestation, AzureBackup, AzureBotService, AzureContainerRegistry, AzureCosmosDB, AzureDataLake, AzureDevSpaces, AzureInformationProtection, AzureIoTHub, AzureKeyVault, AzureManagedGrafana, AzureMonitor, AzureOpenDatasets, AzurePlatformDNS, AzurePlatformIMDS, AzurePlatformLKM, AzureResourceManager, AzureSignalR, AzureSiteRecovery, AzureSpringCloud, AzureStack, AzureUpdateDelivery, DataFactoryManagement, EventHub, GuestAndHybridManagement, M365ManagementActivityApi, M365ManagementActivityApi, MicrosoftAzureFluidRelay, MicrosoftCloudAppSecurity, MicrosoftContainerRegistry, PowerPlatformInfra, ServiceBus, Sql, Storage, WindowsAdminCenter, AppServiceManagement, AutonomousDevelopmentPlatform, AzureActiveDirectoryDomainServices, AzureCloud, AzureConnectors, AzureContainerAppsService, AzureDatabricks, AzureDeviceUpdate, AzureEventGrid, AzureFrontDoor.Frontend, AzureFrontDoor.Backend, AzureFrontDoor.FirstParty, AzureHealthcareAPIs, AzureLoadBalancer, AzureMachineLearning, AzureSphere, AzureWebPubSub, BatchNodeManagement, ChaosStudio, CognitiveServicesFrontend, CognitiveServicesManagement, DataFactory, Dynamics365ForMarketingEmail, Dynamics365BusinessCentral, EOPExternalPublishedIPs, Internet, LogicApps, Marketplace, MicrosoftDefenderForEndpoint, PowerBI, PowerQueryOnline, ServiceFabric, SqlManagement, StorageSyncService, WindowsVirtualDesktop, VirtualNetwork"
+    error_message = "must be one of: \"AppConfiguration\", \"AppService\", \"AzureActiveDirectory\", \"AzureAdvancedThreatProtection\", \"AzureArcInfrastructure\", \"AzureAttestation\", \"AzureBackup\", \"AzureBotService\", \"AzureContainerRegistry\", \"AzureCosmosDB\", \"AzureDataLake\", \"AzureDevSpaces\", \"AzureInformationProtection\", \"AzureIoTHub\", \"AzureKeyVault\", \"AzureManagedGrafana\", \"AzureMonitor\", \"AzureOpenDatasets\", \"AzurePlatformDNS\", \"AzurePlatformIMDS\", \"AzurePlatformLKM\", \"AzureResourceManager\", \"AzureSignalR\", \"AzureSiteRecovery\", \"AzureSpringCloud\", \"AzureStack\", \"AzureUpdateDelivery\", \"DataFactoryManagement\", \"EventHub\", \"GuestAndHybridManagement\", \"M365ManagementActivityApi\", \"M365ManagementActivityApi\", \"MicrosoftAzureFluidRelay\", \"MicrosoftCloudAppSecurity\", \"MicrosoftContainerRegistry\", \"PowerPlatformInfra\", \"ServiceBus\", \"Sql\", \"Storage\", \"WindowsAdminCenter\", \"AppServiceManagement\", \"AutonomousDevelopmentPlatform\", \"AzureActiveDirectoryDomainServices\", \"AzureCloud\", \"AzureConnectors\", \"AzureContainerAppsService\", \"AzureDatabricks\", \"AzureDeviceUpdate\", \"AzureEventGrid\", \"AzureFrontDoor.Frontend\", \"AzureFrontDoor.Backend\", \"AzureFrontDoor.FirstParty\", \"AzureHealthcareAPIs\", \"AzureLoadBalancer\", \"AzureMachineLearning\", \"AzureSphere\", \"AzureWebPubSub\", \"BatchNodeManagement\", \"ChaosStudio\", \"CognitiveServicesFrontend\", \"CognitiveServicesManagement\", \"DataFactory\", \"Dynamics365ForMarketingEmail\", \"Dynamics365BusinessCentral\", \"EOPExternalPublishedIPs\", \"Internet\", \"LogicApps\", \"Marketplace\", \"MicrosoftDefenderForEndpoint\", \"PowerBI\", \"PowerQueryOnline\", \"ServiceFabric\", \"SqlManagement\", \"StorageSyncService\", \"WindowsVirtualDesktop\", \"VirtualNetwork\""
   }
   validation {
     condition = alltrue([
@@ -50,7 +58,7 @@ EOT
         contains(["*", "TCP", "UDP", "ICMP"], v.protocol)
       )
     ])
-    error_message = "must be one of: *, TCP, UDP, ICMP"
+    error_message = "must be one of: \"*\", \"TCP\", \"UDP\", \"ICMP\""
   }
   validation {
     condition = alltrue([
@@ -60,6 +68,5 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
